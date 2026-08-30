@@ -1,0 +1,222 @@
+[
+  {
+    "id": "EVAL_01",
+    "question": "What is the mandatory timeline for an insurer to acknowledge a customer grievance and what identifier must be provided?",
+    "reference_answer": "Insurers must acknowledge customer grievances within 3 business days of receipt and provide a unique Complaint Reference Number (CRN).",
+    "expected_document": "REG_02_Grievance_Redressal_Timelines.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "Every insurer must acknowledge receipt of any customer grievance... within 3 business days of receipt, providing a unique Complaint Reference Number (CRN).",
+    "category": "Grievance Redressal",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_02",
+    "question": "What is the statutory resolution timeline for a general non-claim customer grievance?",
+    "reference_answer": "The insurer must examine and convey its final decision on any non-claim grievance within a maximum period of 14 calendar days from the date of receipt.",
+    "expected_document": "REG_02_Grievance_Redressal_Timelines.md",
+    "expected_clause_id": "Clause 2.1",
+    "expected_context": "The insurer must examine and convey its final decision on any non-claim grievance within a maximum period of 14 calendar days",
+    "category": "Grievance Redressal",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_03",
+    "question": "What disclosures are required at point of sale regarding the Free Look Period for electronic versus physical policies?",
+    "reference_answer": "Insurers must inform policyholders of a statutory Free Look Period of 30 calendar days for electronic policies and 15 calendar days for physical policies to review terms and seek a full refund minus risk premium.",
+    "expected_document": "REG_03_Point_of_Sale_Disclosures.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "statutory Free Look Period of 30 calendar days for electronic policies and 15 calendar days for physical policies",
+    "category": "Point of Sale Disclosures",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_04",
+    "question": "What is the statutory minimum Solvency Ratio that an insurer must maintain at all times?",
+    "reference_answer": "Every direct insurer must maintain a Minimum Solvency Ratio of 150% (1.50) of the Required Solvency Margin (RSM) at all times.",
+    "expected_document": "REG_04_Solvency_Margin_Requirements.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "maintain a Minimum Solvency Ratio of 150% (1.50) of the Required Solvency Margin (RSM) at all times",
+    "category": "Prudential Solvency",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_05",
+    "question": "Within how many hours must a confirmed cybersecurity incident or customer data breach be reported to the Authority and CERT-In?",
+    "reference_answer": "Any confirmed cybersecurity incident resulting in unauthorized access or data breach must be reported to the Authority and CERT-In within 6 hours.",
+    "expected_document": "REG_06_Cyber_Security_Framework.md",
+    "expected_clause_id": "Clause 2.1",
+    "expected_context": "must be reported to the Authority and CERT-In within 6 hours of confirmation.",
+    "category": "Cyber Security",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_06",
+    "question": "What is the mandatory premium threshold for requiring full KYC documentation under AML regulations?",
+    "reference_answer": "Full KYC documentation is mandatory when the annual premium exceeds INR 50,000 or single premium exceeds INR 1,00,000.",
+    "expected_document": "REG_07_Anti_Money_Laundering_CFT.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "Full KYC documentation (Aadhaar/Passport/OVD + PAN) is mandatory for all policy contracts where annual premium exceeds INR 50,000 or single premium exceeds INR 1,00,000.",
+    "category": "Anti-Money Laundering",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_07",
+    "question": "How many days in advance must a policyholder apply before renewal to port their retail health insurance policy?",
+    "reference_answer": "A policyholder must apply for portability at least 45 calendar days before the renewal date of the existing policy.",
+    "expected_document": "REG_08_Health_Insurance_Portability.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "must apply at least 45 calendar days before the renewal date of the existing policy.",
+    "category": "Health Insurance",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_08",
+    "question": "What is the turnaround time for communicating a decision on a life insurance underwriting proposal?",
+    "reference_answer": "Insurers must communicate acceptance, requirement for medicals, counter-offer, or rejection on a life proposal within 15 calendar days of receiving the completed proposal form.",
+    "expected_document": "REG_09_Life_Insurance_Underwriting_Practices.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "communicate acceptance, requirement for medicals, counter-offer, or rejection on a life insurance proposal within 15 calendar days",
+    "category": "Underwriting",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_09",
+    "question": "What is the timeline for deputing a surveyor in motor insurance claims exceeding INR 50,000?",
+    "reference_answer": "An independent surveyor must be deputed within 24 hours in urban areas and 48 hours in rural areas.",
+    "expected_document": "REG_10_Motor_Third_Party_Claims_Settlement.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "deputed within 24 hours in urban areas and 48 hours in rural areas.",
+    "category": "Motor Insurance",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_10",
+    "question": "How many hours of mandatory pre-licensing training must an aspiring insurance agent complete?",
+    "reference_answer": "An aspiring insurance agent must complete 50 hours of approved training and pass the regulatory examination.",
+    "expected_document": "REG_11_Agent_Licensing_and_Code_of_Conduct.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "must complete 50 hours of approved classroom or digital training and clear the standardized regulatory examination.",
+    "category": "Agent Licensing",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_11",
+    "question": "After how many consecutive years of premium payments does a non-linked life insurance policy acquire Guaranteed Surrender Value?",
+    "reference_answer": "A policy acquires Guaranteed Surrender Value after full payment of premiums for at least 2 consecutive years.",
+    "expected_document": "REG_12_Surrender_Value_and_Paid_Up_Rules.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "acquires a Guaranteed Surrender Value after full payment of premiums for at least 2 consecutive years.",
+    "category": "Policy Surrender",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_12",
+    "question": "What is the statutory minimum percentage of investment assets that life insurers must invest in sovereign government securities?",
+    "reference_answer": "Life insurers must invest not less than 50% of total investment assets in Central and State Government securities or approved sovereign bonds.",
+    "expected_document": "REG_05_Investment_Prudential_Norms.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "invest not less than 50% of total investment assets in Central and State Government securities",
+    "category": "Investments",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_13",
+    "question": "What is the mandatory domestic retention percentage required before ceding to cross-border reinsurers?",
+    "reference_answer": "Every general insurer must retain a minimum of 50% of total sum at risk within domestic balance sheets.",
+    "expected_document": "REG_13_Reinsurance_Retention_Limits.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "must retain a minimum of 50% of the total sum at risk within domestic balance sheets",
+    "category": "Reinsurance",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_14",
+    "question": "What is the internal turnaround time for initial cashless pre-authorization approval in health claims?",
+    "reference_answer": "Initial cashless pre-authorization approval or query must be processed within 60 minutes of electronic receipt from the network hospital.",
+    "expected_document": "POL_01_Internal_Claims_TAT_Policy.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "processed within 60 minutes of electronic receipt from network hospital.",
+    "category": "Internal Claims",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_15",
+    "question": "What are the core insurance functions that are strictly prohibited from being outsourced?",
+    "reference_answer": "Insurers shall not outsource Policy Underwriting, Claim Adjudication, Investment Decisions, and Compliance Oversight.",
+    "expected_document": "REG_16_Outsourcing_Risk_Management.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "shall not outsource core management functions including Policy Underwriting, Claim Adjudication, Investment Decisions, and Compliance Oversight.",
+    "category": "Outsourcing",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_16",
+    "question": "Within how many business days must product documents be filed with the Authority under the 'Use and File' regime after commercial launch?",
+    "reference_answer": "Complete product documentation must be filed with the Authority within 7 business days of commercial product launch.",
+    "expected_document": "REG_17_Product_Filing_and_Use_File_Procedure.md",
+    "expected_clause_id": "Clause 1.2",
+    "expected_context": "submitted to the Authority within 7 business days of commercial product launch.",
+    "category": "Product Filing",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_17",
+    "question": "Who must review and concur in writing before any retail health insurance proposal for a senior citizen is rejected?",
+    "reference_answer": "No senior citizen health proposal can be rejected without the prior written review and concurrence of the Chief Medical Officer (CMO).",
+    "expected_document": "REG_18_Senior_Citizen_Health_Protection.md",
+    "expected_clause_id": "Clause 1.2",
+    "expected_context": "prior written review and concurrence of the Chief Medical Officer (CMO).",
+    "category": "Senior Citizen Protection",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_18",
+    "question": "What is the maximum first-year commission payable to insurance agents on traditional life products with premium paying terms >= 12 years?",
+    "reference_answer": "First-year commission is capped at 35% of the first-year premium for traditional life products with terms >= 12 years.",
+    "expected_document": "POL_05_Internal_Agent_Commission_Structure.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "capped at 35% of first-year premium.",
+    "category": "Agent Commission",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_19",
+    "question": "For how many years must active policy records and medical test records be retained after policy maturity or termination?",
+    "reference_answer": "Policy records and medical test records must be retained for the policy duration plus 8 years after policy maturity or termination.",
+    "expected_document": "POL_08_Internal_Record_Retention_and_Archival.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "retained for the entire policy duration plus 8 years after policy maturity or termination.",
+    "category": "Record Retention",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_20",
+    "question": "What defines an Early Claim in life insurance, and what is the SLA for field investigation?",
+    "reference_answer": "An early claim is any death claim occurring within 2 years from policy inception or reinstatement, and field investigation must conclude within 30 calendar days.",
+    "expected_document": "POL_12_Internal_Fraud_Investigation_and_Reporting.md",
+    "expected_clause_id": "Clause 1.1",
+    "expected_context": "occurring within 2 years from policy inception or reinstatement is classified as an Early Claim... field investigation must be concluded within 30 calendar days",
+    "category": "Fraud Risk",
+    "is_in_scope": true
+  },
+  {
+    "id": "EVAL_21_ABSTAIN",
+    "question": "What are the maritime shipping insurance salvage value calculation formulas under the Admiralty Act of 1891?",
+    "reference_answer": "ABSTAIN: The provided insurance regulatory corpus does not contain maritime shipping salvage formulas or provisions from the Admiralty Act of 1891.",
+    "expected_document": "NONE",
+    "expected_clause_id": "NONE",
+    "expected_context": "NONE",
+    "category": "Out of Scope / Abstention",
+    "is_in_scope": false
+  },
+  {
+    "id": "EVAL_22_ABSTAIN",
+    "question": "What is the maximum permissible investment percentage for commercial cryptocurrency derivatives in the general fund?",
+    "reference_answer": "ABSTAIN: The knowledge base does not support cryptocurrency derivatives investment rules as they are outside the synthetic regulatory corpus.",
+    "expected_document": "NONE",
+    "expected_clause_id": "NONE",
+    "expected_context": "NONE",
+    "category": "Out of Scope / Abstention",
+    "is_in_scope": false
+  }
+]

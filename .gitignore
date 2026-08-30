@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv/
+
+# Environment Variables & Secrets (CRITICAL: Never commit API keys)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Vector Database & Cached Embeddings (Local processed data)
+data/processed/chroma_db/
+data/processed/faiss_index/
+*.chroma
+.chroma/
+
+# Model Weights Cache
+.cache/
+hf_cache/
+models/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

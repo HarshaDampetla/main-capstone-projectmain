@@ -1,0 +1,31 @@
+# Insurance Regulatory Compliance Assistant (AAIE_018_INS)
+# Core Framework & Orchestration
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+PyYAML>=6.0.0
+
+# LLM Provider (Google Gemini API only)
+google-genai>=0.1.1
+google-generativeai>=0.8.0
+
+# Local Open-Source Embeddings & Cross-Encoder Reranker
+sentence-transformers>=3.0.0
+torch>=2.0.0
+transformers>=4.40.0
+
+# In-Process Vector Store & Lexical Search (No Docker required)
+chromadb>=0.5.0
+rank-bm25>=0.2.2
+
+# Evaluation & Metrics
+numpy>=1.24.0
+tabulate>=0.9.0
+
+# Interface & Utility
+streamlit>=1.35.0
+click>=8.1.0
+
+# Testing & Quality
+pytest>=8.0.0
+pytest-asyncio>=0.23.0

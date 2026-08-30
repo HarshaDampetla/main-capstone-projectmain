@@ -1,0 +1,62 @@
+# ==============================================================================
+# Insurance Regulatory Compliance RAG Pipeline Configuration
+# AAIE_018_INS - Externalized Parameters (NFR-04, AC-03, AC-04)
+# ==============================================================================
+
+pipeline:
+  name: "Insurance Regulatory Compliance Assistant"
+  version: "1.0.0"
+  domain: "Insurance Regulatory Compliance & Market Conduct"
+
+chunking:
+  strategy: "hierarchical_clause_aware"
+  target_chunk_size: 450
+  chunk_overlap: 50
+  clause_regex_pattern: "^(Section|Clause|Article|Regulation|Rule)\\s+\\d+(\\.\\d+)*(\\([a-z0-9]+\\))*"
+  preserve_headers: true
+  min_chunk_length: 50
+
+embeddings:
+  model_name: "BAAI/bge-small-en-v1.5"
+  device: "cpu"
+  normalize_embeddings: true
+  batch_size: 32
+
+vector_store:
+  type: "chroma"
+  collection_name: "insurance_regulatory_compliance"
+  persist_directory: "data/processed/chroma_db"
+  distance_metric: "cosine"
+
+retrieval:
+  bm25:
+    top_k: 15
+    k1: 1.5
+    b: 0.75
+  dense:
+    top_k: 15
+  fusion:
+    method: "reciprocal_rank_fusion"
+    rrf_k: 60
+    bm25_weight: 0.5
+    dense_weight: 0.5
+    fused_top_k: 12
+  reranker:
+    enabled: true
+    model_name: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    top_k: 4
+    score_threshold: 0.20
+
+generation:
+  primary_model: "gemini-1.5-flash"
+  fallback_model: "gemini-1.5-pro"
+  temperature: 0.0
+  max_output_tokens: 1024
+  abstention_threshold: 0.30
+  retry_count: 3
+  backoff_factor: 2.0
+
+guardrails:
+  enforce_citations: true
+  enforce_abstention: true
+  disclaimer: "Regulatory compliance guidance generated from synthetic internal knowledge base. Does not constitute formal legal or financial advice."
