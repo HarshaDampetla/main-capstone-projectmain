@@ -18,11 +18,20 @@ class Settings(BaseSettings):
 
     # API Keys (Protected, Never hard-coded)
     gemini_api_key: Optional[str] = Field(default=None, alias="GEMINI_API_KEY")
+    groq_api_key: Optional[str] = Field(default=None, alias="GROQ_API_KEY")
 
-    # LLM Settings
-    primary_llm_model: str = Field(default="gemini-2.5-flash", alias="PRIMARY_LLM_MODEL")
-    fallback_llm_model: str = Field(default="gemini-2.5-pro", alias="FALLBACK_LLM_MODEL")
-    eval_judge_model: str = Field(default="gemini-2.5-flash", alias="EVAL_JUDGE_MODEL")
+    # Generation LLM Settings
+    primary_llm_model: str = Field(default="gemini-3.7-flash", alias="PRIMARY_LLM_MODEL")
+    secondary_llm_model: str = Field(default="gemini-3.6-flash", alias="SECONDARY_LLM_MODEL")
+    tertiary_llm_model: str = Field(default="llama-3.3-70b-versatile", alias="TERTIARY_LLM_MODEL")
+    fallback_llm_model: str = Field(default="gemini-3.6-flash", alias="FALLBACK_LLM_MODEL")
+
+    # Evaluation & Judge LLM Settings
+    primary_judge_llm: str = Field(default="gemini-3.5-flash-lite", alias="PRIMARY_JUDGE_LLM")
+    secondary_judge_llm: str = Field(default="llama-3.3-70b-versatile", alias="SECONDARY_JUDGE_LLM")
+    eval_judge_model: str = Field(default="gemini-3.5-flash-lite", alias="EVAL_JUDGE_MODEL")
+    use_deterministic_fallback: bool = Field(default=True, alias="USE_DETERMINISTIC_FALLBACK")
+
     llm_temperature: float = Field(default=0.0, alias="LLM_TEMPERATURE")
     llm_max_retries: int = Field(default=3, alias="LLM_MAX_RETRIES")
     llm_retry_delay: float = Field(default=2.0, alias="LLM_RETRY_DELAY")

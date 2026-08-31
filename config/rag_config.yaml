@@ -48,13 +48,21 @@ retrieval:
     score_threshold: 0.20
 
 generation:
-  primary_model: "gemini-1.5-flash"
-  fallback_model: "gemini-1.5-pro"
+  primary_llm: "gemini-3.7-flash"
+  secondary_llm: "gemini-3.6-flash"
+  tertiary_llm: "llama-3.3-70b-versatile"
+  primary_model: "gemini-3.7-flash"
+  fallback_model: "gemini-3.6-flash"
   temperature: 0.0
   max_output_tokens: 1024
   abstention_threshold: 0.30
   retry_count: 3
   backoff_factor: 2.0
+
+evaluation:
+  primary_judge_llm: "gemini-3.5-flash-lite"
+  secondary_judge_llm: "llama-3.3-70b-versatile"
+  use_deterministic_fallback: true
 
 guardrails:
   enforce_citations: true

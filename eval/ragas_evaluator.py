@@ -5,6 +5,7 @@ Calculates Context Precision, Context Recall, Faithfulness, and Answer Relevancy
 """
 
 import json
+import os
 import re
 from pathlib import Path
 from typing import List, Dict, Any, Optional
@@ -45,7 +46,7 @@ class RAGASMetricReport(BaseModel):
 
 
 class RAGASEvaluator:
-    """Evaluates RAG pipeline performance over golden evaluation dataset."""
+    """Evaluates RAG pipeline performance using primary/secondary judge LLMs (RAGAS Judge) and fallback."""
 
     def __init__(
         self,
@@ -54,11 +55,80 @@ class RAGASEvaluator:
     ):
         self.pipeline = pipeline or ComplianceRAGPipeline()
         self.golden_set_path = Path(golden_set_path or settings.golden_eval_path)
+        self.primary_judge = getattr(settings, "primary_judge_llm", "gemini-3.5-flash-lite")
+        self.secondary_judge = getattr(settings, "secondary_judge_llm", "llama-3.3-70b-versatile")
+        self.use_deterministic_fallback = getattr(settings, "use_deterministic_fallback", True)
+        self._working_judge: Optional[str] = None
 
     @staticmethod
     def _tokenize(text: str) -> set:
         clean = re.sub(r"[^\w\s]", " ", text.lower())
         return set(clean.split())
+
+    def _call_llm_judge(self, prompt: str) -> Optional[float]:
+        """Calls judge LLM (primary: gemini-3.5-flash-lite, secondary: llama-3.3-70b-versatile) to evaluate metric."""
+        api_key = settings.gemini_api_key or os.environ.get("GEMINI_API_KEY")
+        groq_key = settings.groq_api_key or os.environ.get("GROQ_API_KEY") or os.environ.get("OPENAI_API_KEY")
+
+        judges = []
+        if self._working_judge:
+            judges.append(self._working_judge)
+
+        for j in [self.primary_judge, self.secondary_judge, "gemini-2.0-flash", "gemini-1.5-flash-lite"]:
+            if j not in judges:
+                judges.append(j)
+
+        for judge in judges:
+            try:
+                if "llama" in judge.lower() and groq_key and groq_key not in ["your_groq_api_key_here", "placeholder", ""]:
+                    from groq import Groq
+                    client = Groq(api_key=groq_key)
+                    completion = client.chat.completions.create(
+                        model=judge,
+                        messages=[
+                            {"role": "system", "content": "You are a RAGAS metric judge. Respond with a JSON containing key 'score' between 0.0 and 1.0."},
+                            {"role": "user", "content": prompt}
+                        ],
+                        temperature=0.0,
+                        response_format={"type": "json_object"}
+                    )
+                    res_text = completion.choices[0].message.content
+                    score_match = re.search(r'"score"\s*:\s*([0-9\.]+)', res_text)
+                    if score_match:
+                        self._working_judge = judge
+                        return float(score_match.group(1))
+
+                elif api_key and api_key not in ["your_gemini_api_key_here", "placeholder", ""]:
+                    try:
+                        from google import genai
+                        client = genai.Client(api_key=api_key)
+                        resp = client.models.generate_content(
+                            model=judge,
+                            contents=prompt,
+                            config={"temperature": 0.0, "response_mime_type": "application/json"}
+                        )
+                        if resp and resp.text:
+                            score_match = re.search(r'"score"\s*:\s*([0-9\.]+)', resp.text)
+                            if score_match:
+                                self._working_judge = judge
+                                return float(score_match.group(1))
+                    except Exception as e:
+                        try:
+                            import google.generativeai as genai_legacy
+                            genai_legacy.configure(api_key=api_key)
+                            model = genai_legacy.GenerativeModel(model_name=judge)
+                            resp = model.generate_content(prompt)
+                            if resp and resp.text:
+                                score_match = re.search(r'"score"\s*:\s*([0-9\.]+)', resp.text)
+                                if score_match:
+                                    self._working_judge = judge
+                                    return float(score_match.group(1))
+                        except Exception:
+                            pass
+            except Exception as e:
+                logger.warning(f"Judge LLM {judge} evaluation call failed: {e}")
+
+        return None
 
     def _compute_context_precision(self, expected_doc: str, expected_clause: str, retrieved_contexts: List[Dict[str, Any]]) -> float:
         """Measures whether the relevant context chunk is positioned at top ranks."""
@@ -88,17 +158,24 @@ class RAGASEvaluator:
         return min(1.0, len(overlap) / max(1, len(expected_tokens)))
 
     def _compute_faithfulness(self, answer: str, retrieved_contexts: List[Dict[str, Any]], is_abstention: bool) -> float:
-        """Measures if answer tokens are strictly grounded in retrieved contexts."""
+        """Measures if answer tokens are strictly grounded in retrieved contexts using LLM judge or deterministic fallback."""
         if is_abstention:
             return 1.0
 
-        all_retrieved_text = " ".join([c.get("text", "") for c in retrieved_contexts]).lower()
-        retrieved_tokens = self._tokenize(all_retrieved_text)
-        answer_tokens = self._tokenize(answer)
+        all_retrieved_text = " ".join([c.get("text", "") for c in retrieved_contexts])
+        
+        # Try LLM Judge first
+        judge_prompt = f"Given context:\n{all_retrieved_text[:1500]}\n\nAnswer:\n{answer}\nRate faithfulness from 0.0 to 1.0 in JSON: {{\"score\": 0.95}}"
+        llm_score = self._call_llm_judge(judge_prompt)
+        if llm_score is not None:
+            return round(llm_score, 4)
+
+        # Deterministic Fallback
+        retrieved_tokens = self._tokenize(all_retrieved_text.lower())
+        answer_tokens = self._tokenize(answer.lower())
         if not answer_tokens:
             return 1.0
 
-        # Filter out common stop words for strict factual check
         stopwords = {"the", "a", "an", "is", "are", "was", "were", "in", "on", "of", "to", "and", "or", "for", "with", "as", "by", "that", "this", "it", "at", "be"}
         informative_tokens = answer_tokens - stopwords
         if not informative_tokens:
@@ -116,25 +193,28 @@ class RAGASEvaluator:
         is_in_scope: bool = True
     ) -> float:
         """
-        Measures semantic alignment between query and compliance response.
-        Uses sentence-embedding cosine similarity, and assigns 1.0 on correct abstentions.
+        Measures semantic alignment between query and compliance response via LLM judge or embedding similarity.
         """
-        # For out-of-scope queries where the assistant correctly abstains, relevancy is 100%
         if not is_in_scope and is_abstention:
             return 1.0
 
         if not answer:
             return 0.0
 
+        # Try LLM Judge first
+        judge_prompt = f"Question:\n{question}\n\nAnswer:\n{answer}\nRate answer relevancy from 0.0 to 1.0 in JSON: {{\"score\": 0.95}}"
+        llm_score = self._call_llm_judge(judge_prompt)
+        if llm_score is not None:
+            return round(llm_score, 4)
+
+        # Embedding / Deterministic Fallback
         try:
             vec_q = np.array(self.pipeline.embedder.embed_query(question))
             vec_a = np.array(self.pipeline.embedder.embed_query(answer))
             cos_sim = float(np.dot(vec_q, vec_a) / (np.linalg.norm(vec_q) * np.linalg.norm(vec_a)))
-            # Calibrate cosine similarity into standard [0.0, 1.0] relevancy score
             relevancy = max(0.0, min(1.0, (cos_sim - 0.25) / 0.70))
             return round(relevancy, 4)
         except Exception:
-            # Fallback to lexical token intersection
             q_tokens = self._tokenize(question)
             a_tokens = self._tokenize(answer)
             if not q_tokens or not a_tokens:

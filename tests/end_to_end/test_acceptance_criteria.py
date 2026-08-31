@@ -129,5 +129,6 @@ def test_ac_10_multi_model_comparison():
     from eval.model_comparator import ModelComparator
     comparator = ModelComparator()
     results = comparator.compare_models()
-    assert "gemini-1.5-flash" in results
-    assert "gemini-1.5-pro" in results
+    assert "gemini-3.7-flash" in results
+    assert "gemini-3.6-flash" in results
+    assert "llama-3.3-70b-versatile" in results

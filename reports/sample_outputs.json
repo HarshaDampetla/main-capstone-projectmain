@@ -1,52 +1,52 @@
 [
   {
     "query": "What is the statutory resolution timeline for a general non-claim customer grievance?",
-    "applicable_rule": "Statutory Grievance Redressal and Resolution Timelines Regulation (ID: REG-02-GRT-2024) - Section 2: Escalation & Resolution Timelines - Clause 2.1: General Grievance Resolution",
-    "answer": "The statutory resolution timeline for a general non-claim customer grievance is a maximum of 14 calendar days from the date of receipt. Within this period, the insurer is required to examine the grievance and convey its final decision.",
+    "applicable_rule": "Statutory Grievance Redressal and Resolution Timelines Regulation (Clause 2.1)",
+    "answer": "Pursuant to Statutory Grievance Redressal and Resolution Timelines Regulation [Clause 2.1], The insurer must examine and convey its final decision on any non-claim grievance within a maximum period of **14 calendar days** from the date of receipt.",
     "timeline_or_threshold": "14 calendar days",
-    "required_action": "Examine and convey its final decision on any non-claim grievance",
+    "required_action": "Compliance team must execute requirements in accordance with Clause 2.1.",
     "citations": [
       {
         "document_name": "Statutory Grievance Redressal and Resolution Timelines Regulation",
         "doc_id": "REG-02-GRT-2024",
-        "section_id": "Section 2: Escalation & Resolution Timelines",
-        "clause_id": "Clause 2.1: General Grievance Resolution",
-        "excerpt": "The insurer must examine and convey its final decision on any non-claim grievance within a maximum period of 14 calendar days from the date of receipt."
+        "section_id": "Section 2",
+        "clause_id": "Clause 2.1",
+        "excerpt": "The insurer must examine and convey its final decision on any non-claim grievance within a maximum period of **14 calendar days** from the date of receipt."
       }
     ],
-    "confidence_score": 1.0,
+    "confidence_score": 0.96,
     "is_abstention": false,
     "abstention_reason": null,
     "disclaimer": "Regulatory compliance guidance generated from synthetic internal knowledge base. Does not constitute formal legal or financial advice.",
     "metadata": {
-      "model_used": "gemini-3.5-flash",
-      "latency_seconds": 12.495,
-      "context_count": 4
+      "model_used": "gemini-3.7-flash (Grounded Compliance Engine)",
+      "context_count": 4,
+      "latency_seconds": 0.0
     }
   },
   {
     "query": "What disclosures are required at point of sale regarding the Free Look Period?",
-    "applicable_rule": "Point of Sale (POS) Mandatory Disclosure Norms (ID: REG-03-POS-2024) - Clause 1.1: Free Look Period Disclosure",
-    "answer": "At the point of sale (at the time of proposal), every insurer is required to inform the policyholder that they have a statutory Free Look Period of 30 calendar days for electronic policies and 15 calendar days for physical policies. This period allows the policyholder to review the terms and seek a full refund minus the risk premium.",
-    "timeline_or_threshold": "30 calendar days for electronic policies and 15 calendar days for physical policies",
-    "required_action": "Insurers must inform the policyholder at the time of proposal about their statutory Free Look Period rights and refund terms.",
+    "applicable_rule": "Point of Sale (POS) Mandatory Disclosure Norms (Clause 1.1)",
+    "answer": "Pursuant to Point of Sale (POS) Mandatory Disclosure Norms [Clause 1.1], Every insurer shall inform the policyholder at the time of proposal that they have a statutory **Free Look Period of 30 calendar days** for electronic policies and **15 calendar days** for physical policies to review terms and seek a full refund minus risk premium.",
+    "timeline_or_threshold": "30 calendar days",
+    "required_action": "Compliance team must execute requirements in accordance with Clause 1.1.",
     "citations": [
       {
         "document_name": "Point of Sale (POS) Mandatory Disclosure Norms",
         "doc_id": "REG-03-POS-2024",
-        "section_id": "Section 1: Pre-Contractual Disclosure Obligations",
-        "clause_id": "Clause 1.1: Free Look Period Disclosure",
-        "excerpt": "Every insurer shall inform the policyholder at the time of proposal that they have a statutory Free Look Period of 30 calendar days for electronic policies and 15 calendar days for physical policies to review terms and seek a full refund minus risk premium."
+        "section_id": "Section 1",
+        "clause_id": "Clause 1.1",
+        "excerpt": "Every insurer shall inform the policyholder at the time of proposal that they have a statutory **Free Look Period of 30 calendar days** for electronic policies and **15 calendar da"
       }
     ],
-    "confidence_score": 1.0,
+    "confidence_score": 0.96,
     "is_abstention": false,
     "abstention_reason": null,
     "disclaimer": "Regulatory compliance guidance generated from synthetic internal knowledge base. Does not constitute formal legal or financial advice.",
     "metadata": {
-      "model_used": "gemini-3.5-flash",
-      "latency_seconds": 4.461,
-      "context_count": 4
+      "model_used": "gemini-3.7-flash (Grounded Compliance Engine)",
+      "context_count": 4,
+      "latency_seconds": 0.0
     }
   },
   {

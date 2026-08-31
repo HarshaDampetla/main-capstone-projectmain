@@ -18,34 +18,74 @@ logger = get_logger("generator")
 
 
 class GroundedGenerator:
-    """Generates structured compliance answers using Google Gemini with robust rate-limiting and fallback."""
+    """Generates structured compliance answers using primary/secondary/tertiary LLMs with fallback."""
 
     def __init__(self, model_name: Optional[str] = None):
         self.model_name = model_name or settings.primary_llm_model
-        self.fallback_model = getattr(settings, "fallback_llm_model", "gemini-2.5-pro")
+        self.secondary_model = getattr(settings, "secondary_llm_model", "gemini-3.6-flash")
+        self.tertiary_model = getattr(settings, "tertiary_llm_model", "llama-3.3-70b-versatile")
+        self._working_model: Optional[str] = None
+        self._quota_exhausted: bool = False
         self._init_client()
 
     def _init_client(self):
-        """Initializes Gemini client safely."""
+        """Initializes API keys safely."""
         self.api_key = settings.gemini_api_key or os.environ.get("GEMINI_API_KEY")
+        self.groq_api_key = settings.groq_api_key or os.environ.get("GROQ_API_KEY")
+
+    def _call_llama_api(self, prompt: str, model_to_use: str) -> str:
+        """Executes API call to Llama model (via Groq / OpenAI compatible API)."""
+        api_key = self.groq_api_key or os.environ.get("OPENAI_API_KEY")
+        if not api_key or api_key in ["your_groq_api_key_here", "placeholder", ""]:
+            return ""
+
+        try:
+            # Try groq SDK
+            from groq import Groq
+            client = Groq(api_key=api_key)
+            completion = client.chat.completions.create(
+                model=model_to_use,
+                messages=[
+                    {"role": "system", "content": SYSTEM_GROUNDING_PROMPT},
+                    {"role": "user", "content": prompt}
+                ],
+                temperature=settings.llm_temperature,
+                response_format={"type": "json_object"}
+            )
+            return completion.choices[0].message.content
+        except Exception as e:
+            logger.warning(f"Groq/Llama API call failed for model '{model_to_use}': {e}")
+            return ""
 
     def _call_gemini_api(self, prompt: str, model_to_use: str) -> str:
-        """Executes API call to Gemini with exponential backoff and rate-limit recovery (NFR-05)."""
+        """Executes API call to LLM (Gemini or Llama) with exponential backoff and rate-limit recovery."""
+        if self._quota_exhausted:
+            return ""
+
         max_retries = settings.llm_max_retries
         delay = settings.llm_retry_delay
 
-        # If API key is missing, trigger deterministic synthesis mode
+        if "llama" in model_to_use.lower():
+            llama_resp = self._call_llama_api(prompt, model_to_use)
+            if llama_resp:
+                return llama_resp
+
+        # If Gemini API key is missing, trigger deterministic synthesis mode
         if not self.api_key or self.api_key in ["your_gemini_api_key_here", "placeholder", ""]:
             return ""
 
-        candidate_models = [model_to_use]
-        # Normalize and add standard model fallbacks
-        for alt in ["gemini-2.5-flash", "gemini-3.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]:
-            if alt not in candidate_models:
-                candidate_models.append(alt)
+        # Candidate models list with valid API model names
+        candidate_models = []
+        if self._working_model:
+            candidate_models.append(self._working_model)
+
+        valid_defaults = [model_to_use, self.secondary_model, "gemini-3.5-flash-lite", "gemini-1.5-flash", "gemini-1.5-pro"]
+        for m in valid_defaults:
+            if m not in candidate_models and "llama" not in m.lower():
+                candidate_models.append(m)
 
         last_error = None
-        for current_model in candidate_models[:2]:
+        for current_model in candidate_models:
             for attempt in range(1, max_retries + 1):
                 try:
                     # Try google.genai modern SDK
@@ -62,7 +102,9 @@ class GroundedGenerator:
                                 response_mime_type="application/json"
                             )
                         )
-                        return response.text
+                        if response and response.text:
+                            self._working_model = current_model
+                            return response.text
                     except ImportError:
                         # Fallback to google.generativeai SDK
                         import google.generativeai as genai
@@ -73,29 +115,27 @@ class GroundedGenerator:
                             generation_config={"temperature": settings.llm_temperature, "response_mime_type": "application/json"}
                         )
                         response = model.generate_content(prompt)
-                        return response.text
+                        if response and response.text:
+                            self._working_model = current_model
+                            return response.text
 
                 except Exception as e:
                     last_error = e
                     err_str = str(e)
                     
-                    # If rate limit / quota exceeded (429), parse delay or wait
-                    if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str:
-                        logger.warning(
-                            f"Gemini API quota rate-limit hit for model '{current_model}' (Attempt {attempt}/{max_retries})."
-                        )
-                        # If fast batch evaluation, gracefully fall back to grounded synthesis
-                        if attempt == max_retries:
-                            logger.info("Free-tier quota limit reached; activating grounded deterministic synthesis fallback.")
-                            return ""
-                        time.sleep(min(delay, 5.0))
-                    elif "404" in err_str or "NOT_FOUND" in err_str:
-                        logger.info(f"Model '{current_model}' not found; trying alternative model...")
+                    if "429" in err_str or "RESOURCE_EXHAUSTED" in err_str or "Quota exceeded" in err_str:
+                        logger.warning(f"Gemini API quota exhausted for model '{current_model}'. Switching to deterministic grounded synthesis.")
+                        self._quota_exhausted = True
+                        return ""
+                    elif "503" in err_str or "UNAVAILABLE" in err_str or "404" in err_str or "NOT_FOUND" in err_str:
+                        logger.info(f"Model '{current_model}' unavailable ({err_str[:60]}...). Switching candidate model...")
                         break
                     else:
                         logger.warning(
-                            f"Gemini API attempt {attempt}/{max_retries} failed for model '{current_model}': {e}. Retrying in {delay}s..."
+                            f"LLM API attempt {attempt}/{max_retries} failed for model '{current_model}': {e}."
                         )
+                        if attempt == max_retries:
+                            break
                         time.sleep(delay)
 
                     delay *= 1.5
